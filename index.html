@@ -108,13 +108,14 @@ button.r.bonus:disabled{opacity:.5;cursor:default}
 <script>
 let ysdk=null,player=null,cloudLevel=null,lang="ru",sysPause=false,gpOn=false;
 // ---- Реклама Adsgram: впиши свои blockId (пусто = демо-окно вместо рекламы)
-let ADSGRAM_REWARD_ID="66492",ADSGRAM_INTER_ID="int-66493";
+let ADSGRAM_REWARD_ID="",ADSGRAM_INTER_ID="";
 // Если реклама недоступна (блоки ещё не активны, нет показов, ошибка) — выдавать награду без неё. false = только сообщение.
-let AD_FAIL_REWARD=true,adBusy=false;
+let AD_FAIL_REWARD=true,adBusy=false,AD_DEBUG=false,AD_TIMEOUT=45000;
+// AD_DEBUG=true показывает в сообщении причину, почему реклама не показалась (для отладки).
 let tg=null,adAdsR=null,adAdsI=null;
 const I18N={
-ru:{h1:"Truck & Pixels",level:"Уровень",pixels:"Пикселей:",hint:"Выбери цвет: грузовик соберёт с картинки пиксели этого цвета. ⏳ у грузовика — цвет пока закрыт другими пикселями. Остальные ящики заблокированы 🔒",restart:"Заново",menu:"☰ Меню",auto:"Авто",on:"вкл",off:"выкл",bonus:"🎁 +1 грузовик за рекламу (ещё {n})",bonusmax:"🎁 Максимум грузовиков",dead:"💥 Тупик",deadt:"💥 Тупик",deadb:"Нет цветов для сборки: грузовики ждут цвета, которых сейчас нет. Добавь грузовик (за рекламу) или начни заново.",win:"🎉 Уровень пройден!",winall:"🏆 Победа!",winallsub:"Ты прошёл все {n} уровней",wonsub:"«{a}» собран! Дальше: «{b}»",fewer:"Грузовиков станет меньше: {n}",next:"Следующий уровень ▶",again:"Играть заново",ad:"РЕКЛАМА",adsec:"с",adhere:"Здесь будет реклама",adclose:"Закрыть без награды",adwait:"Подожди…",adget:"Получить грузовик 🚚",adnote:"Демо-заглушка для локального теста",aderr:"Реклама сейчас недоступна, попробуй позже",adfree:"Бонус предоставлен без рекламы",adskip:"Реклама не досмотрена, награда не выдана",autooffT:"🤖 Авто-режим отключён",autooffB:"Нет подходящих цветов для автоматического выбора. Выбери ящики вручную.",ok:"Хорошо",tag:"пиксельная головоломка с грузовиками",newgame:"Новая игра",cont:"Продолжить"},
-en:{h1:"Truck & Pixels",level:"Level",pixels:"Pixels:",hint:"Pick a color: the truck collects that color's pixels from the picture. ⏳ on a truck means the color is still covered by other pixels. The other crates are locked 🔒",restart:"Restart",menu:"☰ Menu",auto:"Auto",on:"on",off:"off",bonus:"🎁 +1 truck for an ad ({n} left)",bonusmax:"🎁 Max trucks reached",dead:"💥 Dead end",deadt:"💥 Dead end",deadb:"No colors left to collect: the trucks are waiting for colors that are not available right now. Add a truck (watch an ad) or restart.",win:"🎉 Level complete!",winall:"🏆 You win!",winallsub:"You cleared all {n} levels",wonsub:"“{a}” cleared! Next: “{b}”",fewer:"Fewer trucks next level: {n}",next:"Next level ▶",again:"Play again",ad:"AD",adsec:"s",adhere:"Ad placeholder",adclose:"Close without reward",adwait:"Please wait…",adget:"Get truck 🚚",adnote:"Demo placeholder for local testing",aderr:"Ads are not available right now, try again later",adfree:"Bonus granted without an ad",adskip:"The ad was skipped, no reward",autooffT:"🤖 Auto mode off",autooffB:"No suitable colors for automatic picking. Choose the crates manually.",ok:"OK",tag:"pixel puzzle with trucks",newgame:"New game",cont:"Continue"}
+ru:{h1:"Truck & Pixels",level:"Уровень",pixels:"Пикселей:",hint:"Выбери цвет: грузовик соберёт с картинки пиксели этого цвета. ⏳ у грузовика — цвет пока закрыт другими пикселями. Остальные ящики заблокированы 🔒",restart:"Заново",menu:"☰ Меню",auto:"Авто",on:"вкл",off:"выкл",bonus:"🎁 +1 грузовик за рекламу (ещё {n})",bonusmax:"🎁 Максимум грузовиков",dead:"💥 Тупик",deadt:"💥 Тупик",deadb:"Нет цветов для сборки: грузовики ждут цвета, которых сейчас нет. Добавь грузовик (за рекламу) или начни заново.",win:"🎉 Уровень пройден!",winall:"🏆 Победа!",winallsub:"Ты прошёл все {n} уровней",wonsub:"«{a}» собран! Дальше: «{b}»",fewer:"Грузовиков станет меньше: {n}",next:"Следующий уровень ▶",again:"Играть заново",ad:"РЕКЛАМА",adsec:"с",adhere:"Здесь будет реклама",adclose:"Закрыть без награды",adwait:"Подожди…",adget:"Получить грузовик 🚚",adnote:"Демо-заглушка для локального теста",aderr:"Реклама сейчас недоступна, попробуй позже",adfree:"Бонус предоставлен без рекламы",adload:"Загружаем рекламу…",adskip:"Реклама не досмотрена, награда не выдана",autooffT:"🤖 Авто-режим отключён",autooffB:"Нет подходящих цветов для автоматического выбора. Выбери ящики вручную.",ok:"Хорошо",tag:"пиксельная головоломка с грузовиками",newgame:"Новая игра",cont:"Продолжить"},
+en:{h1:"Truck & Pixels",level:"Level",pixels:"Pixels:",hint:"Pick a color: the truck collects that color's pixels from the picture. ⏳ on a truck means the color is still covered by other pixels. The other crates are locked 🔒",restart:"Restart",menu:"☰ Menu",auto:"Auto",on:"on",off:"off",bonus:"🎁 +1 truck for an ad ({n} left)",bonusmax:"🎁 Max trucks reached",dead:"💥 Dead end",deadt:"💥 Dead end",deadb:"No colors left to collect: the trucks are waiting for colors that are not available right now. Add a truck (watch an ad) or restart.",win:"🎉 Level complete!",winall:"🏆 You win!",winallsub:"You cleared all {n} levels",wonsub:"“{a}” cleared! Next: “{b}”",fewer:"Fewer trucks next level: {n}",next:"Next level ▶",again:"Play again",ad:"AD",adsec:"s",adhere:"Ad placeholder",adclose:"Close without reward",adwait:"Please wait…",adget:"Get truck 🚚",adnote:"Demo placeholder for local testing",aderr:"Ads are not available right now, try again later",adfree:"Bonus granted without an ad",adload:"Loading the ad…",adskip:"The ad was skipped, no reward",autooffT:"🤖 Auto mode off",autooffB:"No suitable colors for automatic picking. Choose the crates manually.",ok:"OK",tag:"pixel puzzle with trucks",newgame:"New game",cont:"Continue"}
 };
 const EN_NAMES={"Ракета":"Rocket","Гриб":"Mushroom","Сердце":"Heart","Яблоко":"Apple","Цветок":"Flower","Рыбка":"Fish","Дом":"House","Кот":"Cat","Бабочка":"Butterfly","Радуга":"Rainbow","Мороженое":"Ice cream","Дерево":"Tree","Попугай":"Parrot","Робот":"Robot","Сатурн":"Saturn","Арбуз":"Watermelon","Звезда":"Star","Мишень":"Target","Пицца":"Pizza","Радужное сердце":"Rainbow heart","Кристалл":"Crystal","Сова":"Owl","Закат":"Sunset","Корабль":"Ship","Земля":"Earth","Спираль":"Spiral","Космос":"Space","Витраж":"Stained glass","Фейерверк":"Fireworks","Мозаика":"Mosaic","Остров с пальмами":"Palm island","Галеон":"Galleon","Маяк":"Lighthouse","Замок":"Castle","Коралловый риф":"Coral reef","Ёлка":"Christmas tree"};
 function t(k,v){let x=(I18N[lang]&&I18N[lang][k])||I18N.ru[k]||k;if(v!==undefined){if(typeof v!=="object")v={n:v};x=x.replace(/\{(\w+)\}/g,(m,a)=>v[a]);}return x}
@@ -848,21 +849,26 @@ function grantTruck(){
   slotsEl.appendChild(document.createElement("div"));render();
 }
 function notice(tx){setMsg(tx);setTimeout(()=>{if(document.getElementById("msg").textContent===tx)setMsg("")},3500)}
-function adUnavailable(cb){
-  if(AD_FAIL_REWARD){cb();notice(t("adfree"))}else notice(t("aderr"));
+function adUnavailable(cb,why){
+  let extra="";
+  if(AD_DEBUG&&why){extra=" ["+(typeof why==="object"?((why.state||"")+" "+(why.description||"")).trim()||JSON.stringify(why):String(why))+"]";console.warn("ad unavailable:",why)}
+  if(AD_FAIL_REWARD){cb();notice(t("adfree")+extra)}else notice(t("aderr")+extra);
 }
 function rewardAd(cb){
-  if(adBusy)return;
-  if(!ADSGRAM_REWARD_ID){adUnavailable(cb);return}
-  if(!adAdsR){adUnavailable(cb);return}
+  if(adBusy){notice(t("adload"));return}
+  if(!ADSGRAM_REWARD_ID){adUnavailable(cb,"no block id");return}
+  if(!adAdsR){adUnavailable(cb,"Adsgram SDK not loaded or block id invalid");return}
   adBusy=true;const was=paused;paused=true;
-  const back=()=>{adBusy=false;paused=was};
+  const wait=t("adload");setMsg(wait);
+  let fin=false,tm=null;
+  const done=()=>{if(fin)return false;fin=true;clearTimeout(tm);adBusy=false;paused=was;if(document.getElementById("msg").textContent===wait)setMsg("");return true};
+  tm=setTimeout(()=>{if(done())adUnavailable(cb,"timeout")},AD_TIMEOUT);
   let pr;
-  try{pr=adAdsR.show()}catch(e){back();adUnavailable(cb);return}
-  pr.then(()=>{back();cb()}).catch(r=>{
-    back();
+  try{pr=adAdsR.show()}catch(e){if(done())adUnavailable(cb,e);return}
+  pr.then(()=>{if(done())cb()}).catch(r=>{
+    if(!done())return;
     if(r&&r.error===false)notice(t("adskip"));
-    else adUnavailable(cb);
+    else adUnavailable(cb,r||"error");
   });
 }
 function openAd(){
