@@ -117,7 +117,7 @@ const I18N={
 ru:{h1:"Truck & Pixels",level:"Уровень",pixels:"Пикселей:",hint:"Выбери цвет: грузовик соберёт с картинки пиксели этого цвета. ⏳ у грузовика — цвет пока закрыт другими пикселями. Остальные ящики заблокированы 🔒",restart:"Заново",menu:"☰ Меню",auto:"Авто",on:"вкл",off:"выкл",bonus:"🎁 +1 грузовик за рекламу (ещё {n})",bonusmax:"🎁 Максимум грузовиков",dead:"💥 Тупик",deadt:"💥 Тупик",deadb:"Нет цветов для сборки: грузовики ждут цвета, которых сейчас нет. Добавь грузовик (за рекламу) или начни заново.",win:"🎉 Уровень пройден!",winall:"🏆 Победа!",winallsub:"Ты прошёл все {n} уровней",wonsub:"«{a}» собран! Дальше: «{b}»",fewer:"Грузовиков станет меньше: {n}",next:"Следующий уровень ▶",again:"Играть заново",ad:"РЕКЛАМА",adsec:"с",adhere:"Здесь будет реклама",adclose:"Закрыть без награды",adwait:"Подожди…",adget:"Получить грузовик 🚚",adnote:"Демо-заглушка для локального теста",aderr:"Реклама сейчас недоступна, попробуй позже",adfree:"Бонус предоставлен без рекламы",adload:"Загружаем рекламу…",adskip:"Реклама не досмотрена, награда не выдана",autooffT:"🤖 Авто-режим отключён",autooffB:"Нет подходящих цветов для автоматического выбора. Выбери ящики вручную.",ok:"Хорошо",tag:"пиксельная головоломка с грузовиками",newgame:"Новая игра",cont:"Продолжить"},
 en:{h1:"Truck & Pixels",level:"Level",pixels:"Pixels:",hint:"Pick a color: the truck collects that color's pixels from the picture. ⏳ on a truck means the color is still covered by other pixels. The other crates are locked 🔒",restart:"Restart",menu:"☰ Menu",auto:"Auto",on:"on",off:"off",bonus:"🎁 +1 truck for an ad ({n} left)",bonusmax:"🎁 Max trucks reached",dead:"💥 Dead end",deadt:"💥 Dead end",deadb:"No colors left to collect: the trucks are waiting for colors that are not available right now. Add a truck (watch an ad) or restart.",win:"🎉 Level complete!",winall:"🏆 You win!",winallsub:"You cleared all {n} levels",wonsub:"“{a}” cleared! Next: “{b}”",fewer:"Fewer trucks next level: {n}",next:"Next level ▶",again:"Play again",ad:"AD",adsec:"s",adhere:"Ad placeholder",adclose:"Close without reward",adwait:"Please wait…",adget:"Get truck 🚚",adnote:"Demo placeholder for local testing",aderr:"Ads are not available right now, try again later",adfree:"Bonus granted without an ad",adload:"Loading the ad…",adskip:"The ad was skipped, no reward",autooffT:"🤖 Auto mode off",autooffB:"No suitable colors for automatic picking. Choose the crates manually.",ok:"OK",tag:"pixel puzzle with trucks",newgame:"New game",cont:"Continue"}
 };
-const EN_NAMES={"Ракета":"Rocket","Гриб":"Mushroom","Сердце":"Heart","Яблоко":"Apple","Цветок":"Flower","Рыбка":"Fish","Дом":"House","Кот":"Cat","Бабочка":"Butterfly","Радуга":"Rainbow","Мороженое":"Ice cream","Дерево":"Tree","Попугай":"Parrot","Робот":"Robot","Сатурн":"Saturn","Арбуз":"Watermelon","Звезда":"Star","Мишень":"Target","Пицца":"Pizza","Радужное сердце":"Rainbow heart","Кристалл":"Crystal","Сова":"Owl","Закат":"Sunset","Корабль":"Ship","Земля":"Earth","Спираль":"Spiral","Космос":"Space","Витраж":"Stained glass","Фейерверк":"Fireworks","Мозаика":"Mosaic","Остров с пальмами":"Palm island","Галеон":"Galleon","Маяк":"Lighthouse","Замок":"Castle","Коралловый риф":"Coral reef","Ёлка":"Christmas tree"};
+const EN_NAMES={"Ракета":"Rocket","Гриб":"Mushroom","Сердце":"Heart","Яблоко":"Apple","Цветок":"Flower","Рыбка":"Fish","Дом":"House","Кот":"Cat","Бабочка":"Butterfly","Радуга":"Rainbow","Мороженое":"Ice cream","Дерево":"Tree","Попугай":"Parrot","Робот":"Robot","Сатурн":"Saturn","Арбуз":"Watermelon","Звезда":"Star","Мишень":"Target","Пицца":"Pizza","Радужное сердце":"Rainbow heart","Кристалл":"Crystal","Сова":"Owl","Закат":"Sunset","Корабль":"Ship","Земля":"Earth","Спираль":"Spiral","Космос":"Space","Витраж":"Stained glass","Фейерверк":"Fireworks","Мозаика":"Mosaic","Остров с пальмами":"Palm island","Галеон":"Galleon","Маяк":"Lighthouse","Замок":"Castle","Коралловый риф":"Coral reef","Ёлка":"Christmas tree","Мельница":"Windmill","Поезд":"Train","Воздушный шар":"Hot air balloon","Подводная лодка":"Submarine","Вулкан":"Volcano","Грузовик":"Truck"};
 function t(k,v){let x=(I18N[lang]&&I18N[lang][k])||I18N.ru[k]||k;if(v!==undefined){if(typeof v!=="object")v={n:v};x=x.replace(/\{(\w+)\}/g,(m,a)=>v[a]);}return x}
 function ln(i){const n=LEVELS[i].name;return lang==="ru"?n:(EN_NAMES[n]||n)}
 function applyLang(){document.documentElement.lang=lang;document.title="Truck & Pixels";document.querySelectorAll("[data-i18n]").forEach(e=>{e.textContent=t(e.dataset.i18n)});if(typeof hud==="function"&&grid)hud()}
@@ -537,8 +537,82 @@ LEVELS.push(
   P.rect(26,28,31,31,"B");P.rect(28,28,29,31,"P");P.rect(20,29,24,31,"U");P.rect(22,29,22,31,"W");
 })}
 );
+LEVELS.push(
+{name:"Мельница",rows:PAINT(34,"C",P=>{
+  P.rect(0,0,33,6,"B");cloud(P,8,8);cloud(P,26,11);P.disc(29,4,3,"Y");
+  P.ell(8,36,20,10,"G");P.ell(28,37,18,11,"L");P.rect(0,29,33,33,"G");
+  for(let x=1;x<33;x+=4){P.px(x,30,"R");P.px(x+2,31,"Y");P.px(x+1,32,"P")}
+  P.poly([[13,13],[21,13],[23,29],[11,29]],"S");
+  for(let y=15;y<29;y+=2)for(let x=11;x<24;x++)if((x+y)%4===0&&P.get(x,y)==="S")P.px(x,y,"A");
+  P.poly([[12,13],[22,13],[17,7]],"R");
+  P.rect(15,24,18,29,"N");P.rect(16,17,17,19,"B");
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([dx,dy])=>{P.line(17,11,17+dx*8,11+dy*8,"N",1.4);P.poly([[17+dx*2.5,11+dy*2.5],[17+dx*8,11+dy*8],[17+dx*8-dy*3,11+dy*8+dx*3]],"W")});
+  P.disc(17,11,1.6,"K");
+  for(let x=2;x<10;x+=2)P.rect(x,26,x,28,"N");P.line(2,27,9,27,"N");
+})},
+{name:"Поезд",rows:PAINT(34,"C",P=>{
+  P.rect(0,0,33,7,"B");cloud(P,6,6);cloud(P,27,9);
+  P.poly([[0,22],[8,10],[16,22]],"E");P.poly([[10,22],[22,8],[34,22]],"Z");P.poly([[19,12],[22,8],[25,12]],"W");
+  P.rect(0,22,33,33,"L");
+  P.rect(0,29,33,29,"E");for(let x=0;x<34;x+=3)P.rect(x,30,x+1,31,"N");
+  P.rect(4,19,15,25,"Z");P.disc(4,22,3.4,"Z");P.rect(5,13,9,19,"Z");P.rect(4,12,10,13,"E");
+  P.disc(8,9,2,"W");P.disc(11,7,2.5,"W");P.disc(15,5,2.5,"W");
+  P.disc(11,18.5,2,"A");P.rect(16,15,23,26,"R");P.rect(15,14,24,15,"M");P.rect(18,17,21,20,"Y");
+  P.poly([[0,28],[3,24],[3,28]],"A");P.disc(2,21,1.2,"Y");
+  [[6,27,2.4],[11,27,2.4],[19,27,3]].forEach(([x,y,r])=>{P.disc(x,y,r,"E");P.disc(x,y,r-1.2,"N")});
+  P.rect(25,21,33,27,"N");P.rect(25,20,33,21,"Z");for(let x=26;x<33;x+=2)P.px(x,19,"Z");
+  P.disc(28,28,2,"E");P.disc(28,28,.8,"N");P.disc(32,28,2,"E");P.disc(32,28,.8,"N");
+})},
+{name:"Воздушный шар",rows:PAINT(34,"C",P=>{
+  P.rect(0,0,33,9,"B");cloud(P,6,8);cloud(P,28,17);cloud(P,5,23);P.disc(5,3,3,"Y");
+  P.poly([[0,34],[0,26],[9,17],[18,28],[26,20],[34,28],[34,34]],"G");P.poly([[6,20],[9,17],[12,20]],"W");P.poly([[23,23],[26,20],[29,23]],"W");P.ell(17,35,24,6,"L");
+  for(let y=2;y<=20;y++)for(let x=8;x<=26;x++){const dx=(x-17)/9,dy=(y-11)/9.5;if(dx*dx+dy*dy<=1)P.px(x,y,["R","Y","P","B"][Math.floor((x-8)/2.4)%4])}
+  P.poly([[9,17],[25,17],[19,24],[15,24]],(x,y)=>["R","Y","P","B"][Math.floor((x-8)/2.4)%4]);
+  P.rect(15,26,19,29,"N");P.rect(15,26,19,26,"M");P.line(15,24,15,26,"Z");P.line(19,24,19,26,"Z");
+  [[22,5],[25,7]].forEach(([x,y])=>{P.px(x,y,"K");P.px(x+1,y-1,"K");P.px(x+2,y,"K")});
+})},
+{name:"Подводная лодка",rows:PAINT(34,"B",P=>{
+  P.rect(0,0,33,6,"C");P.rect(0,19,33,26,"D");P.rect(0,27,33,33,"D");
+  for(let x=2;x<34;x+=7)for(let y=0;y<10;y++)if((x+y)%3===0)P.px(x-(y>>1),y,"W");
+  P.ell(17,34,24,5,"A");
+  P.ell(16,16,11,5.5,"Y");P.ell(16,16,11,5.5,"Y");P.rect(11,15,21,16,"R");
+  P.rect(14,9,18,12,"Y");P.rect(16,5,16,9,"Z");P.rect(16,5,19,5,"Z");
+  [11,16,21].forEach(x=>{P.disc(x,16.5,1.4,"C");P.px(x,16,"W")});
+  P.poly([[26,13],[31,10],[31,22],[26,19]],"A");P.disc(5,16,2,"Z");P.px(5,16,"E");
+  P.line(4,13,4,19,"Z");
+  [[4,9],[6,6],[3,4],[27,7],[29,4]].forEach(([x,y])=>{P.px(x,y,"W");P.px(x+1,y,"C")});
+  const fish=(x,y,d,b)=>{P.ell(x,y,2.6,1.7,b);P.poly([[x-d*2.4,y],[x-d*4.6,y-1.8],[x-d*4.6,y+1.8]],b);P.px(x+d*1.4,y-.4,"K")};
+  fish(8,25,1,"O");fish(26,24,-1,"P");fish(14,29,1,"L");
+  [[3,32,7],[7,32,5],[28,32,8],[31,32,6]].forEach(([x,y,h])=>{for(let i=0;i<h;i++)P.px(x+Math.round(Math.sin(i*.9)),y-i,i%3?"G":"L")});
+  P.disc(20,31,1.6,"O");P.disc(20,31,.6,"P");
+})},
+{name:"Вулкан",rows:PAINT(34,"D",P=>{
+  for(let y=0;y<30;y++)for(let x=0;x<34;x++){if(y<8)P.px(x,y,"D");else if(y<14)P.px(x,y,(y+x)%4===0?"U":"D");else P.px(x,y,"M")}
+  for(let i=0;i<30;i++)P.px(hs(i,5)%34,hs(i,8)%12,"W");
+  P.disc(5,5,3,"Y");P.disc(6.6,4,2.6,"D");
+  P.disc(14,6,3,"Z");P.disc(18,4,3.5,"E");P.disc(22,7,3,"Z");P.disc(17,9,2.5,"E");
+  P.poly([[2,31],[13,13],[21,13],[32,31]],"N");P.poly([[13,13],[21,13],[19,16],[15,16]],"R");
+  P.poly([[14,13],[20,13],[17.5,24],[16,24]],(x,y)=>(x+y)%3===0?"Y":"O");
+  P.line(17,15,15,23,"O",1);P.line(17,15,20,27,"R",1.2);
+  [[12,9],[22,10],[9,12],[26,13]].forEach(([x,y])=>{P.disc(x,y,1,"O");P.px(x,y-1,"Y")});
+  P.rect(0,31,33,33,"G");[[3,29],[6,29],[27,29],[30,29]].forEach(([x,y])=>{P.disc(x,y,2,"G");P.px(x,y+2,"N");P.px(x,y+1,"N")});
+  P.poly([[2,31],[8,22],[10,31]],"E");
+})},
+{name:"Грузовик",rows:PAINT(34,"C",P=>{
+  P.rect(0,0,33,8,"B");cloud(P,6,7);cloud(P,25,11);P.disc(29,4,3,"Y");
+  P.poly([[0,22],[9,12],[18,22]],"G");P.poly([[12,22],[24,10],[34,22]],"T");P.poly([[22,13],[24,10],[26,13]],"W");
+  P.rect(0,22,33,24,"L");P.rect(0,25,33,33,"Z");
+  for(let x=1;x<34;x+=6)P.rect(x,29,x+2,29,"Y");P.rect(0,25,33,25,"E");
+  P.rect(2,12,20,23,"W");P.rect(2,12,20,12,"E");P.rect(4,15,18,17,"R");P.rect(4,19,12,19,"B");
+  P.rect(22,16,32,23,"R");P.poly([[22,16],[28,16],[31,19],[31,23],[22,23]],"R");P.poly([[24,17],[28,17],[30,20],[24,20]],"C");
+  P.rect(22,22,32,23,"M");P.rect(30,21,32,22,"Y");P.rect(20,23,22,23,"Z");
+  [[6,25],[12,25],[17,25],[26,25],[30,25]].forEach(([x,y])=>{P.disc(x,y,2.8,"Z");P.disc(x,y,2.8,"Z");P.disc(x,y,1.5,"E");P.disc(x,y,.6,"W")});
+  P.rect(2,24,32,24,"Z");
+  for(let x=3;x<33;x+=5)P.px(x,32,"E");
+})}
+);
 const CFG=[[4,32,64],[4,32,64],[4,32,64],[4,28,56],[4,28,56],[3,28,56],[3,24,52],[3,24,52],[3,20,44],[3,20,44],[3,18,40],[3,18,40],[3,16,36],[3,16,36],[3,14,32]];
-const ORDER=["Ракета", "Звезда", "Сердце", "Арбуз", "Цветок", "Дерево", "Кот", "Яблоко", "Рыбка", "Бабочка", "Радуга", "Сатурн", "Кристалл", "Робот", "Мороженое", "Мишень", "Дом", "Сова", "Земля", "Гриб", "Пицца", "Закат", "Корабль", "Попугай", "Галеон", "Радужное сердце", "Мозаика", "Витраж", "Космос", "Замок", "Коралловый риф", "Фейерверк", "Ёлка", "Остров с пальмами", "Маяк", "Спираль"];
+const ORDER=["Ракета", "Звезда", "Сердце", "Арбуз", "Цветок", "Дерево", "Кот", "Яблоко", "Рыбка", "Бабочка", "Радуга", "Сатурн", "Кристалл", "Робот", "Мороженое", "Мишень", "Дом", "Сова", "Земля", "Гриб", "Пицца", "Закат", "Корабль", "Попугай", "Галеон", "Радужное сердце", "Мозаика", "Воздушный шар", "Поезд", "Витраж", "Грузовик", "Космос", "Подводная лодка", "Замок", "Коралловый риф", "Мельница", "Фейерверк", "Ёлка", "Вулкан", "Остров с пальмами", "Маяк", "Спираль"];
 LEVELS.sort((a,b)=>ORDER.indexOf(a.name)-ORDER.indexOf(b.name));
 LEVELS.forEach((l,i)=>{l.chunk=null;l.crates=Math.round(36+i*0.9);l.slots=i<15?4:3});
 function buildArt(rows){
@@ -593,6 +667,7 @@ function init(){
   const q=[],LV=LEVELS[level];let lo,hi;
   if(LV.crates){const av=remaining/LV.crates;lo=Math.max(8,Math.round(av*.7));hi=Math.max(lo+2,Math.round(av*1.3))}else[lo,hi]=LV.chunk;
   calcExpo();const reach0=new Set(Object.keys(expo));
+  const rp=(()=>{try{const r=slotsEl.getBoundingClientRect(),c=cv.getBoundingClientRect();if(c.width>0&&r.width>0)return[(r.left+r.width/2-c.left)/c.width*N,(r.top+r.height/2-c.top)/c.height*N]}catch(e){}return[N/2,N*1.2]})();
   const g0=grid;grid=g0.map(r=>r.slice());let left=remaining;
   while(left>0){
     calcExpo();
@@ -604,7 +679,7 @@ function init(){
       if(!first)calcExpo();first=false;
       const ex=(expo[k]||[]).slice();if(!ex.length)break;
       const take=Math.min(want-got,ex.length);
-      for(let i=0;i<take;i++){const [x,y]=ex.splice(Math.floor(Math.random()*ex.length),1)[0];grid[y][x]=null}
+      ex.sort((a,b)=>((a[0]-rp[0])**2+(a[1]-rp[1])**2)-((b[0]-rp[0])**2+(b[1]-rp[1])**2));for(let i=0;i<take;i++){const [x,y]=ex[i];grid[y][x]=null}
       got+=take;
     }
     left-=got;q.push({c:k,n:got,id:uid++,o:q.length});
@@ -704,7 +779,7 @@ function launch(x,y,t,j){
 function autoPick(){
   if(!auto||over||!slots.includes(null))return;
   let best=-1,bo=1e9;
-  for(let ci=0;ci<cols.length;ci++){const f=cols[ci][0];if(f&&visible(f.c).length&&f.o<bo){bo=f.o;best=ci}}
+  for(let pass=0;pass<2&&best<0;pass++)for(let ci=0;ci<cols.length;ci++){const f=cols[ci][0];if(!f)continue;const vn=visible(f.c).length;if(vn&&(pass===1||vn>=Math.min(f.n,12))&&f.o<bo){bo=f.o;best=ci}}
   if(best>=0){const f=cols[best][0],b=document.querySelector('.q[data-id="'+f.id+'"]');if(b)pick(best,b)}
 }
 function truckPos(j){const r=slotsEl.children[j].getBoundingClientRect(),cr=cv.getBoundingClientRect();return[(r.left+r.width/2-cr.left)*W/cr.width,W]}
